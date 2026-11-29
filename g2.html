@@ -1,0 +1,39 @@
+<!doctype html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>悪人同盟</title>
+<meta name="apple-mobile-web-app-title" content="悪人同盟">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<link rel="apple-touch-icon" href="g2.png">
+<link rel="icon" type="image/png" href="g2.png">
+<style>
+html,body{margin:0;height:100%;background:#fff;font-family:-apple-system,"Hiragino Sans",sans-serif}
+#app{position:fixed;inset:0;border:0;width:100%;height:100%;display:block}
+#ban{position:fixed;left:10px;right:10px;bottom:calc(10px + env(safe-area-inset-bottom));z-index:9;display:none;gap:10px;align-items:center;background:#111a14;color:#fff;border-radius:16px;padding:12px 14px;box-shadow:0 8px 24px rgba(0,0,0,.3)}
+#ban img{width:44px;height:44px;border-radius:11px;flex:none}#ban div{flex:1;font-size:13px;line-height:1.5}#ban b{display:block;font-size:14px}
+#ban button{border:0;border-radius:10px;padding:8px 12px;font-weight:700;background:#fff;color:#111}
+#msg{display:none;padding:40px 24px;text-align:center;line-height:1.8}
+</style>
+</head>
+<body>
+<iframe id="app" title="悪人同盟" allow="geolocation; clipboard-read; clipboard-write; camera"></iframe>
+<div id="ban"><img src="g2.png" alt=""><div><b>ホーム画面に追加できます</b>下の共有ボタン（四角から上向きの矢印）を押して、「ホーム画面に追加」を選んでください。</div><button type="button" id="x">閉じる</button></div>
+<div id="msg"><b>アプリのページが見つかりません。</b><br>管理者からもらったリンク、またはアプリの「利用者設定」から開き直してください。</div>
+<script>
+// 入口ページ：アイコンと名前だけを持ち、中で悪人同盟のアプリ（Google Apps Script）を開く
+(function(){
+  var OK=/^https:\/\/script\.google\.com\/(a\/macros\/[^\/]+|macros)\/s\/[\w-]+\/(exec|dev)$/;
+  var q=new URLSearchParams(location.search).get('app')||'',app='';
+  try{ if(OK.test(q)){app=q;localStorage.setItem('akunin-app',q)} else {var s=localStorage.getItem('akunin-app')||'';if(OK.test(s))app=s} }catch(e){ if(OK.test(q))app=q }
+  if(!app){document.getElementById('app').style.display='none';document.getElementById('msg').style.display='block';return}
+  document.getElementById('app').src=app;
+  var home=window.navigator.standalone===true||matchMedia('(display-mode: standalone)').matches,k='akunin-ban-x';
+  var x=false;try{x=localStorage.getItem(k)==='1'}catch(e){}
+  if(!home&&!x){var b=document.getElementById('ban');b.style.display='flex';document.getElementById('x').onclick=function(){b.style.display='none';try{localStorage.setItem(k,'1')}catch(e){}}}
+})();
+</script>
+</body>
+</html>
